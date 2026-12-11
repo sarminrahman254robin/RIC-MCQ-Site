@@ -43,6 +43,7 @@
             <button onclick="showSection('examSection')" id="examBtn" class="bg-gray-500 text-white px-4 py-2 rounded-lg font-semibold shadow hover:bg-gray-600 transition">📝 পরীক্ষা</button>
             <button onclick="showSection('reportSection')" id="reportBtn" class="bg-gray-500 text-white px-4 py-2 rounded-lg font-semibold shadow hover:bg-gray-600 transition">📈 রিপোর্ট</button>
             <button onclick="showSection('expenseSection'); loadDailyExpenseData();" id="expenseBtn" class="bg-gray-500 text-white px-4 py-2 rounded-lg font-semibold shadow hover:bg-gray-600 transition">💰 দৈনিক আয় ব্যয়</button>
+            <button onclick="showSection('todoSection'); loadTodos();" id="todoBtn" class="bg-gray-500 text-white px-4 py-2 rounded-lg font-semibold shadow hover:bg-gray-600 transition">✅ To Do</button>
         </div>
 
         <!-- ড্যাশবোর্ড সেকশন -->
@@ -654,22 +655,68 @@
             </div>
         </div>
 
+        <!-- ৮. To Do লিস্ট সেকশন -->
+        <div id="todoSection" class="bg-white p-8 rounded-lg shadow-md hidden">
+            <h2 class="text-2xl font-bold mb-6 text-center text-gray-800">✅ দৈনন্দিন কাজের তালিকা (To Do List)</h2>
+            
+            <!-- নতুন কাজ অ্যাড করার ফর্ম -->
+            <form id="todoForm" class="bg-rose-50/60 p-5 rounded-xl border border-rose-200 mb-8 space-y-4">
+                <h3 class="text-lg font-semibold text-gray-800 border-b border-rose-200 pb-2">নতুন কাজ যোগ করুন</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="md:col-span-2">
+                        <label class="block text-gray-700 font-medium mb-1 text-sm">যে কাজ করতে হবে:</label>
+                        <input type="text" id="todoTaskInput" placeholder="যেমন: মঙ্গলবার পদার্থ ২য় পত্র চলতড়িৎ পরীক্ষা নেব" required class="w-full px-4 py-2 border rounded-lg bg-white focus:ring-2 focus:ring-rose-500 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-1 text-sm">কাজ শেষের তারিখ ও বার (ঐচ্ছিক):</label>
+                        <input type="text" id="todoDeadlineInput" placeholder="যেমন: ১৫ ডিসেম্বর, মঙ্গলবার" class="w-full px-4 py-2 border rounded-lg bg-white focus:ring-2 focus:ring-rose-500 text-sm">
+                    </div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <div id="todoStatusMessage" class="text-sm font-medium"></div>
+                    <button type="submit" id="submitTodoBtn" class="bg-rose-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-rose-700 transition text-sm">➕ কাজ যোগ করুন</button>
+                </div>
+            </form>
+
+            <!-- কাজের তালিকা টেবিল -->
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="text-lg font-bold text-gray-800">চলমান কাজের তালিকা</h3>
+                <button onclick="loadTodos()" class="bg-gray-200 text-gray-700 px-3 py-1 rounded text-xs font-semibold hover:bg-gray-300 transition">🔄 রিফ্রেশ</button>
+            </div>
+            <div class="overflow-x-auto rounded-lg border border-gray-300">
+                <table class="w-full border-collapse text-left text-sm">
+                    <thead>
+                        <tr class="bg-rose-700 text-white">
+                            <th class="border border-rose-600 p-3 w-12 text-center">ক্র:নং</th>
+                            <th class="border border-rose-600 p-3 w-36">সময় ও তারিখ</th>
+                            <th class="border border-rose-600 p-3">যে কাজ করতে হবে</th>
+                            <th class="border border-rose-600 p-3 w-40">শেষের তারিখ ও বার</th>
+                            <th class="border border-rose-600 p-3 w-36 text-center">অ্যাকশন</th>
+                        </tr>
+                    </thead>
+                    <tbody id="todoTableBody">
+                        <tr><td colspan="5" class="text-center p-4 text-gray-500">কাজের তালিকা লোড হচ্ছে...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
     </div>
 
     <!-- জাভাস্ক্রিপ্ট কোড -->
     <script>
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbxtKGCO-GbqjndGdZdl6FdrCW7GhNcpVPhoOGvvALsBlNERMdLjTVCLOzMKE9oydT92/exec'; 
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbwPZYKMr9I3UarRYZMwHIMHQ4eX7x2h0V8QepG7h90Ve_7BHHFn_izlespipmaIa40T/exec'; 
         let studentPaymentHistory = []; 
         let originalMonthDue = 0; 
         let myPieChart = null;
         let myExpenseChart = null;
 
         function showSection(sectionId) {
-            ['dashboardSection', 'formSection', 'viewSection', 'attendanceSection', 'feeSection', 'examSection', 'reportSection', 'expenseSection'].forEach(id => {
+            ['dashboardSection', 'formSection', 'viewSection', 'attendanceSection', 'feeSection', 'examSection', 'reportSection', 'expenseSection', 'todoSection'].forEach(id => {
                 const el = document.getElementById(id);
                 if(el) el.classList.add('hidden');
             });
-            ['dashboardBtn', 'formBtn', 'viewBtn', 'attendanceBtn', 'feeBtn', 'examBtn', 'reportBtn', 'expenseBtn'].forEach(id => {
+            ['dashboardBtn', 'formBtn', 'viewBtn', 'attendanceBtn', 'feeBtn', 'examBtn', 'reportBtn', 'expenseBtn', 'todoBtn'].forEach(id => {
                 const btn = document.getElementById(id);
                 if(btn) btn.className = "bg-gray-500 text-white px-4 py-2 rounded-lg font-semibold shadow hover:bg-gray-600 transition";
             });
@@ -685,7 +732,120 @@
             if(sectionId === 'examSection') document.getElementById('examBtn').className = "bg-amber-600 text-white px-4 py-2 rounded-lg font-semibold shadow hover:bg-amber-700 transition";
             if(sectionId === 'reportSection') document.getElementById('reportBtn').className = "bg-indigo-600 text-white px-4 py-2 rounded-lg font-semibold shadow hover:bg-indigo-700 transition";
             if(sectionId === 'expenseSection') document.getElementById('expenseBtn').className = "bg-teal-600 text-white px-4 py-2 rounded-lg font-semibold shadow hover:bg-teal-700 transition";
+            if(sectionId === 'todoSection') document.getElementById('todoBtn').className = "bg-rose-600 text-white px-4 py-2 rounded-lg font-semibold shadow hover:bg-rose-700 transition";
         }
+
+        // --- To Do ফাংশনসমূহ ---
+        function loadTodos() {
+            const tbody = document.getElementById('todoTableBody');
+            tbody.innerHTML = '<tr><td colspan="5" class="text-center p-4 text-gray-500">লোড হচ্ছে...</td></tr>';
+
+            fetch(`${scriptURL}?action=getTodos`)
+                .then(res => res.json())
+                .then(todos => {
+                    tbody.innerHTML = '';
+                    if (!todos || todos.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="5" class="text-center p-6 text-gray-500 font-medium">🎉 বর্তমানে কোনো বাকি কাজ নেই!</td></tr>';
+                        return;
+                    }
+
+                    todos.forEach((item, index) => {
+                        const dateStr = item.time ? new Date(item.time).toLocaleString('bn-BD', { dateStyle: 'short', timeStyle: 'short' }) : '--';
+                        const tr = document.createElement('tr');
+                        tr.className = "hover:bg-rose-50/40 transition";
+                        tr.innerHTML = `
+                            <td class="border p-3 text-center font-semibold text-gray-600">${index + 1}</td>
+                            <td class="border p-3 text-xs text-gray-600">${dateStr}</td>
+                            <td class="border p-3 font-medium text-gray-800">${item.task}</td>
+                            <td class="border p-3 text-xs text-gray-700">${item.deadline || '--'}</td>
+                            <td class="border p-3 text-center">
+                                <button onclick="completeAndDeleteTodo(${item.rowIndex}, this)" class="bg-green-600 text-white px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-green-700 shadow-sm transition">
+                                    ✔ সম্পন্ন ও ডিলিট
+                                </button>
+                            </td>
+                        `;
+                        tbody.appendChild(tr);
+                    });
+                })
+                .catch(err => {
+                    console.error('Todo load error:', err);
+                    tbody.innerHTML = '<tr><td colspan="5" class="text-center p-4 text-red-500">তালিকা লোড করতে সমস্যা হয়েছে।</td></tr>';
+                });
+        }
+
+        const todoForm = document.getElementById('todoForm');
+        if (todoForm) {
+            todoForm.addEventListener('submit', e => {
+                e.preventDefault();
+                const taskInput = document.getElementById('todoTaskInput');
+                const deadlineInput = document.getElementById('todoDeadlineInput');
+                const submitBtn = document.getElementById('submitTodoBtn');
+                const statusMsg = document.getElementById('todoStatusMessage');
+
+                const taskVal = taskInput.value.trim();
+                const deadlineVal = deadlineInput.value.trim();
+                if (!taskVal) return;
+
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'যোগ হচ্ছে...';
+                statusMsg.textContent = '';
+
+                fetch(scriptURL, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        action: 'addTodo',
+                        task: taskVal,
+                        deadline: deadlineVal
+                    })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = '➕ কাজ যোগ করুন';
+                    if (data.result === 'success') {
+                        statusMsg.textContent = 'কাজটি সফলভাবে যোগ হয়েছে!';
+                        statusMsg.className = 'text-sm font-medium text-green-600';
+                        todoForm.reset();
+                        loadTodos();
+                        setTimeout(() => { statusMsg.textContent = ''; }, 3000);
+                    }
+                })
+                .catch(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = '➕ কাজ যোগ করুন';
+                    statusMsg.textContent = 'কাজ যোগ করতে সমস্যা হয়েছে।';
+                    statusMsg.className = 'text-sm font-medium text-red-600';
+                });
+            });
+        }
+
+        function completeAndDeleteTodo(rowIndex, btnEl) {
+            if (!confirm('কাজটি কি সম্পন্ন হয়েছে? এটি গুগল শিট থেকে স্থায়ীভাবে মুছে যাবে।')) return;
+
+            btnEl.disabled = true;
+            btnEl.textContent = 'মুছে ফেলা হচ্ছে...';
+            btnEl.className = "bg-gray-400 text-white px-3 py-1.5 rounded-lg text-xs font-semibold cursor-not-allowed";
+
+            fetch(scriptURL, {
+                method: 'POST',
+                body: JSON.stringify({
+                    action: 'deleteTodo',
+                    rowIndex: rowIndex
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.result === 'success') {
+                    loadTodos();
+                }
+            })
+            .catch(err => {
+                console.error('Delete todo error:', err);
+                alert('কাজটি ডিলিট করতে সমস্যা হয়েছে।');
+                loadTodos();
+            });
+        }
+        // --- To Do ফাংশন শেষ ---
 
         function toggleDashMode() {
             const mode = document.getElementById('dashMode').value;
@@ -982,8 +1142,9 @@
                             <td class="border p-2">${college}</td>
                             <td class="border p-2">${subject}</td>
                             <td class="border p-2 font-semibold text-teal-700">${batchName}</td>
-                            <td class="border p-2 text-center">
+                            <td class="border p-2 text-center whitespace-nowrap space-x-1">
                                 <button onclick="editStudent(${index})" class="bg-yellow-500 text-white px-2 py-1 rounded text-xs hover:bg-yellow-600">এডিট</button>
+                                <button onclick="deleteStudent(${index}, '${nameVal.replace(/'/g, "\\'")}', this)" class="bg-red-600 text-white px-2 py-1 rounded text-xs hover:bg-red-700">ডিলিট</button>
                             </td>
                         `;
                         tableBody.appendChild(tr);
@@ -1028,6 +1189,46 @@
                     showSection('formSection');
                 })
                 .catch(err => console.error('Edit Error:', err));
+        }
+
+        function deleteStudent(index, studentName, btnEl) {
+            const confirmMsg = studentName
+                ? `"${studentName}"-এর তথ্য কি স্থায়ীভাবে ডিলিট করতে চান? শিট থেকে সারিটি মুছে যাবে।`
+                : "এই শিক্ষার্থীর তথ্য কি স্থায়ীভাবে ডিলিট করতে চান? শিট থেকে সারিটি মুছে যাবে।";
+
+            if (!confirm(confirmMsg)) return;
+
+            const rowIndex = index + 2;
+            const originalText = btnEl.textContent;
+            btnEl.disabled = true;
+            btnEl.textContent = 'ডিলিট হচ্ছে...';
+            btnEl.className = "bg-gray-400 text-white px-2 py-1 rounded text-xs cursor-not-allowed";
+
+            fetch(scriptURL, {
+                method: 'POST',
+                body: JSON.stringify({
+                    action: 'deleteStudent',
+                    rowIndex: rowIndex
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.result === 'success') {
+                    loadData();
+                } else {
+                    alert('ডিলিট করতে সমস্যা হয়েছে।');
+                    btnEl.disabled = false;
+                    btnEl.textContent = originalText;
+                    btnEl.className = "bg-red-600 text-white px-2 py-1 rounded text-xs hover:bg-red-700";
+                }
+            })
+            .catch(err => {
+                console.error('Delete Student Error:', err);
+                alert('ডিলিট করতে সমস্যা হয়েছে।');
+                btnEl.disabled = false;
+                btnEl.textContent = originalText;
+                btnEl.className = "bg-red-600 text-white px-2 py-1 rounded text-xs hover:bg-red-700";
+            });
         }
 
         function fetchStudentsForAttendance() {
@@ -1426,3 +1627,4 @@
     </script>
 </body>
 </html>
+```[cite: 2, 4]
