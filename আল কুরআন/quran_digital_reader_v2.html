@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>আল-কুরআন ডিজিটাল — উচ্চারণ, অনুবাদ ও তাৎপর্য</title>
+  
+  <!-- Google Fonts (Amiri for Arabic) & Kalpurush Web Font for Bangla -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-main: #F4F1EA;
+      --bg-card: #FAF8F3;
+      --bg-sidebar: #EFECE3;
+      --bg-accent-soft: #E5ECE6;
+      --text-primary: #2C302E;
+      --text-secondary: #585D5A;
+      --text-arabic: #1B4332;
+      --brand-primary: #2D6A4F;
+      --brand-hover: #1B4332;
+      --border-color: #DFDBD0;
+      --danger-color: #B91C1C;
+      --shadow-sm: 0 2px 8px rgba(44, 48, 46, 0.04);
+      --shadow-md: 0 6px 16px rgba(44, 48, 46, 0.06);
+      --arabic-size: 32px;
+      --bangla-size: 18px;
+      --radius: 12px;
+    }
+
+    body.dark-mode {
+      --bg-main: #181A19;
+      --bg-card: #212422;
+      --bg-sidebar: #1C1E1D;
+      --bg-accent-soft: #26312B;
+      --text-primary: #D8DDD9;
+      --text-secondary: #9CA39E;
+      --text-arabic: #A3D9B8;
+      --brand-primary: #52B788;
+      --brand-hover: #74C69D;
+      --border-color: #2E3330;
+      --danger-color: #EF4444;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body, button, input, select, textarea {
+      font-family: 'Kalpurush', 'Hind Siliguri', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.75;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Top Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: var(--brand-primary);
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      background: var(--brand-primary);
+      color: #FAF8F3;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--bg-sidebar);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.98rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+    }
+
+    .btn-primary {
+      background: var(--brand-primary);
+      color: #FAF8F3;
+      border-color: var(--brand-primary);
+    }
+
+    body.dark-mode .btn-primary {
+      color: #141A16;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-hover);
+      color: #FAF8F3;
+    }
+
+    body.dark-mode .btn-primary:hover {
+      color: #141A16;
+    }
+
+    .btn-danger {
+      color: var(--danger-color);
+      border-color: var(--border-color);
+    }
+
+    .btn-danger:hover {
+      border-color: var(--danger-color);
+      background: rgba(185, 28, 28, 0.08);
+      color: var(--danger-color);
+    }
+
+    /* Layout Grid */
+    .app-layout {
+      max-width: 1280px;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Sidebar Controls */
+    .sidebar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 20px;
+      position: sticky;
+      top: 76px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .control-group {
+      margin-bottom: 18px;
+    }
+
+    .control-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .control-label {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 7px;
+    }
+
+    select, input[type="text"], textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-main);
+      color: var(--text-primary);
+      font-size: 1.02rem;
+      outline: none;
+    }
+
+    select:focus, input[type="text"]:focus, textarea:focus {
+      border-color: var(--brand-primary);
+    }
+
+    /* JSON Upload Box in Sidebar */
+    .upload-box {
+      display: block;
+      border: 2px dashed var(--brand-primary);
+      background: var(--bg-accent-soft);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .upload-box:hover, .upload-box.dragover {
+      background: var(--bg-sidebar);
+      transform: translateY(-1px);
+    }
+
+    .upload-box p {
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .upload-box span {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-main);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      margin-top: 10px;
+      color: var(--text-secondary);
+    }
+
+    /* Toggle Switches */
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1.02rem;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--bg-main);
+    }
+
+    .toggle-item input {
+      accent-color: var(--brand-primary);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    /* Font Resizer */
+    .font-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-main);
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .font-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .font-btns button {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .font-btns button:hover {
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+    }
+
+    /* Main Content Area */
+    .surah-banner {
+      background: linear-gradient(135deg, #2D6A4F, #1B4332);
+      color: #F4F1EA;
+      padding: 28px;
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    body.dark-mode .surah-banner {
+      background: linear-gradient(135deg, #234E3B, #163024);
+      color: #E2E8E4;
+      border: 1px solid var(--border-color);
+    }
+
+    .surah-banner h1 {
+      font-size: 2rem;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .surah-banner .arabic-name {
+      font-family: 'Amiri', serif;
+      font-size: 2.3rem;
+      opacity: 0.95;
+      margin-bottom: 8px;
+    }
+
+    .surah-meta {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 5px 16px;
+      border-radius: 20px;
+      font-size: 1rem;
+    }
+
+    .bismillah-box {
+      text-align: center;
+      font-family: 'Amiri', serif;
+      font-size: 2.1rem;
+      color: var(--brand-primary);
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 16px;
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+    }
+
+    .bismillah-bn {
+      font-family: 'Kalpurush', 'Hind Siliguri', sans-serif;
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* Ayah Card */
+    .ayah-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ayah-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .ayah-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border-color);
+    }
+
+    .ayah-badge {
+      background: var(--bg-accent-soft);
+      color: var(--brand-primary);
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.95rem;
+    }
+
+    .ayah-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 5px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: all 0.2s;
+    }
+
+    .icon-btn:hover, .icon-btn.bookmarked {
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+      background: var(--bg-accent-soft);
+    }
+
+    .arabic-text {
+      font-family: 'Amiri', serif;
+      font-size: var(--arabic-size);
+      text-align: right;
+      direction: rtl;
+      color: var(--text-arabic);
+      line-height: 2.1;
+      margin-bottom: 16px;
+      word-spacing: 3px;
+    }
+
+    .section-block {
+      margin-bottom: 12px;
+      font-size: var(--bangla-size);
+      line-height: 1.75;
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .tag-label {
+      font-weight: 600;
+      color: var(--brand-primary);
+      margin-right: 6px;
+      font-size: 0.98em;
+    }
+
+    .transliteration-text {
+      color: var(--text-secondary);
+    }
+
+    .translation-text {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .significance-box {
+      background: var(--bg-accent-soft);
+      border-left: 4px solid var(--brand-primary);
+      padding: 13px 16px;
+      border-radius: 0 8px 8px 0;
+      color: var(--text-primary);
+      font-size: calc(var(--bangla-size) - 1px);
+      line-height: 1.75;
+    }
+
+    /* Modals */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 22, 21, 0.65);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 780px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      background: #1B1E1D;
+      color: #A3D9B8;
+      font-family: monospace;
+      font-size: 13.5px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+
+    .modal-form-body {
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .json-textarea {
+      min-height: 260px;
+      font-family: monospace;
+      font-size: 13.5px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--brand-primary);
+      color: #FAF8F3;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 1rem;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(15px);
+      transition: all 0.3s ease;
+      pointer-events: none;
+      z-index: 300;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .app-layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="brand">
+      <div class="brand-icon">📖</div>
+      <span>আল-কুরআন ডিজিটাল</span>
+    </div>
+    <div class="nav-actions">
+      <button type="button" class="btn btn-primary" id="open-import-btn" title="নতুন JSON ফাইল বা কোড লোড করুন">
+        <span>➕ JSON লোড করুন</span>
+      </button>
+      <button type="button" class="btn" id="export-all-btn" title="সংরক্ষিত সব সূরা একসাথে ব্যাকআপ নিন">
+        <span>💾 সব ব্যাকআপ</span>
+      </button>
+      <button type="button" class="btn" id="view-json-btn" title="বর্তমান সূরার JSON দেখুন">
+        <span>{ } বর্তমান JSON</span>
+      </button>
+      <button type="button" class="btn" id="theme-toggle" title="দিন/রাত মোড পরিবর্তন">
+        <span id="theme-icon">🌙</span> <span id="theme-text">ডার্ক মোড</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="app-layout">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <!-- Quick JSON Upload (Using native label for 100% browser compatibility) -->
+      <div class="control-group">
+        <label class="control-label">প্রতিদিনের JSON ফাইল যোগ করুন</label>
+        <label class="upload-box" id="drop-zone" for="json-file-input">
+          <p>📂 JSON ফাইল নির্বাচন বা ড্রপ করুন</p>
+          <span>একাধিক .json ফাইল একসাথে লোড করা যাবে</span>
+        </label>
+        <input type="file" id="json-file-input" accept=".json,application/json,text/plain" multiple style="display: none;" />
+        <div class="stats-bar">
+          <span>মোট সংরক্ষিত সূরা: <strong id="surah-count-badge">১</strong> টি</span>
+          <button type="button" class="btn btn-danger" id="delete-surah-btn" style="padding: 3px 8px; font-size: 0.85rem;" title="বর্তমান সূরা মুছুন">মুছুন</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label class="control-label" for="surah-select">সূরা নির্বাচন করুন</label>
+        <select id="surah-select"></select>
+      </div>
+
+      <div class="control-group">
+        <label class="control-label" for="search-input">আয়াত অনুসন্ধান (বাংলা বা নম্বর)</label>
+        <input type="text" id="search-input" placeholder="যেমন: প্রশংসা, সরল পথ, ৩..." />
+      </div>
+
+      <div class="control-group">
+        <label class="control-label">পাঠ্য কাস্টমাইজেশন</label>
+        <div class="toggle-list">
+          <label class="toggle-item">
+            <span>আরবি টেক্সট</span>
+            <input type="checkbox" id="toggle-arabic" checked />
+          </label>
+          <label class="toggle-item">
+            <span>বাংলা উচ্চারণ</span>
+            <input type="checkbox" id="toggle-translit" checked />
+          </label>
+          <label class="toggle-item">
+            <span>বাংলা অনুবাদ</span>
+            <input type="checkbox" id="toggle-trans" checked />
+          </label>
+          <label class="toggle-item">
+            <span>সংক্ষিপ্ত তাৎপর্য</span>
+            <input type="checkbox" id="toggle-sig" checked />
+          </label>
+          <label class="toggle-item">
+            <span>শুধু বুকমার্ক করা আয়াত</span>
+            <input type="checkbox" id="toggle-bookmarks" />
+          </label>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label class="control-label">ফন্ট সাইজ</label>
+        <div class="font-controls">
+          <span>আরবি ফন্ট</span>
+          <div class="font-btns">
+            <button type="button" onclick="changeFontSize('arabic', -2)">-</button>
+            <button type="button" onclick="changeFontSize('arabic', 2)">+</button>
+          </div>
+        </div>
+        <div class="font-controls">
+          <span>বাংলা ফন্ট</span>
+          <div class="font-btns">
+            <button type="button" onclick="changeFontSize('bangla', -1)">-</button>
+            <button type="button" onclick="changeFontSize('bangla', 1)">+</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Reader Area -->
+    <main>
+      <div class="surah-banner" id="surah-banner"></div>
+      <div class="bismillah-box" id="bismillah-box">
+        <div>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <div class="bismillah-bn" id="bismillah-bn-text">রহমান রহীম আল্লাহ তায়ালার নামে-</div>
+      </div>
+      <div id="ayah-container"></div>
+    </main>
+  </div>
+
+  <!-- Import / Paste JSON Modal -->
+  <div class="modal-overlay" id="import-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <strong>নতুন সূরার JSON লোড করুন (ফাইল বা পেস্ট)</strong>
+        <button type="button" class="btn" id="close-import-btn">✕</button>
+      </div>
+      <div class="modal-form-body">
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+          <label class="btn btn-primary" for="modal-file-input" style="cursor: pointer;">📂 কম্পিউটার থেকে JSON ফাইল বেছে নিন</label>
+          <input type="file" id="modal-file-input" accept=".json,application/json,text/plain" multiple style="display: none;" />
+          <span style="font-size: 0.92rem; color: var(--text-secondary);">অথবা নিচের বক্সে সরাসরি JSON কোড পেস্ট করুন:</span>
+        </div>
+        <textarea class="json-textarea" id="json-paste-area" placeholder='{
+  "surah_number": 112,
+  "surah_name_bn": "আল-ইখলাস",
+  "revelation_type": "মক্কায় অবতীর্ণ",
+  "ayahs": [ ... ]
+}'></textarea>
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <button type="button" class="btn btn-danger" id="reset-default-btn" title="সব কাস্টম ডেটা মুছে ডিফল্ট সূরায় ফিরে যান">ডিফল্ট রিসেট</button>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="btn" id="cancel-import-btn">বাতিল</button>
+            <button type="button" class="btn btn-primary" id="save-pasted-json-btn">✅ লোড ও সংরক্ষণ করুন</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JSON Schema View Modal -->
+  <div class="modal-overlay" id="json-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <strong>বর্তমান সূরার JSON ডেটা স্ট্রাকচার</strong>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="btn btn-primary" id="copy-json-btn">কপি করুন</button>
+          <button type="button" class="btn" id="download-json-btn">ডাউনলোড (.json)</button>
+          <button type="button" class="btn" id="close-json-btn">✕</button>
+        </div>
+      </div>
+      <pre class="modal-body" id="json-code-display"></pre>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">সম্পন্ন হয়েছে!</div>
+
+  <script>
+    // =========================================================================
+    // DEFAULT DATA (Surah Al-Fatiha)
+    // =========================================================================
+    const DEFAULT_QURAN_DATA = [
+      {
+        surah_number: 1,
+        surah_name_ar: "سُورَةُ الْفَاتِحَةِ",
+        surah_name_bn: "আল ফাতেহা",
+        surah_meaning_bn: "সূচনা",
+        revelation_type: "মক্কায় অবতীর্ণ",
+        juz: 1,
+        total_ayahs: 7,
+        total_ruku: 1,
+        bismillah: "রহমান রহীম আল্লাহ তায়ালার নামে-",
+        ayahs: [
+          {
+            ayah_number: 1,
+            arabic: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+            transliteration_bn: "আলহামদু লিল্লাহি রাব্বিল আলামীন।",
+            translation_bn: "সমস্ত প্রশংসা আল্লাহ তায়ালার জন্যে- তিনি সৃষ্টিকুলের মালিক,",
+            significance_bn: "সকল প্রশংসা ও কৃতজ্ঞতা একমাত্র আল্লাহর জন্য নিবেদিত, যিনি সমগ্র সৃষ্টিজগতের স্রষ্টা, মালিক ও প্রতিপালক।"
+          },
+          {
+            ayah_number: 2,
+            arabic: "الرَّحْمَٰنِ الرَّحِيمِ",
+            transliteration_bn: "আর-রাহমানির রাহীম।",
+            translation_bn: "তিনি পরম দয়ালু, অতি মেহেরবান,",
+            significance_bn: "আল্লাহর দয়া ও করুণা অসীম; তিনি দুনিয়াতে সবার প্রতি দয়াশীল এবং আখিরাতে বিশ্বাসীদের প্রতি বিশেষভাবে মেহেরবান।"
+          },
+          {
+            ayah_number: 3,
+            arabic: "مَالِكِ يَوْمِ الدِّينِ",
+            transliteration_bn: "মালিকি ইয়াওমিদ্দীন।",
+            translation_bn: "তিনি বিচার দিনের মালিক।",
+            significance_bn: "কেয়ামত বা প্রতিফল দিবসে একমাত্র আল্লাহরই চূড়ান্ত কর্তৃত্ব চলবে এবং সেদিন প্রত্যেকে নিজ নিজ কর্মের ন্যায়বিচার পাবে।"
+          },
+          {
+            ayah_number: 4,
+            arabic: "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+            transliteration_bn: "ইয়্যাকা না'বুদু ওয়া ইয়্যাকা নাসতা'ঈন।",
+            translation_bn: "(হে প্রভু,) আমরা তোমারই বন্দেগী করি এবং তোমারই সাহায্য চাই।",
+            significance_bn: "তাওহীদের ব্যবহারিক ঘোষণা—কেবল আল্লাহরই দাসত্ব করা এবং জীবনের প্রতিটি ক্ষেত্রে কেবল তাঁরই সাহায্য কামনা করা।"
+          },
+          {
+            ayah_number: 5,
+            arabic: "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ",
+            transliteration_bn: "ইহদিনাস সিরাতাল মুস্তাক্বীম।",
+            translation_bn: "তুমি আমাদের (সরল ও) অবিচল পথটি দেখিয়ে দাও-",
+            significance_bn: "সত্য, ন্যায় ও ইসলামের সরল-সঠিক পথে পরিচালিত হওয়া এবং সেই পথে অবিচল থাকার জন্য আল্লাহর কাছে প্রার্থনা।"
+          },
+          {
+            ayah_number: 6,
+            arabic: "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ",
+            transliteration_bn: "সিরাতাল্লাযীনা আন'আমতা আলাইহিম।",
+            translation_bn: "তাদের পথ- যাদের ওপর তুমি অনুগ্রহ করেছো,",
+            significance_bn: "নবী-রাসূল, সত্যনিষ্ঠ ও সৎকর্মশীল বান্দাদের অনুসৃত কল্যাণময় পথই হলো প্রকৃত অনুগ্রহপ্রাপ্তদের পথ।"
+          },
+          {
+            ayah_number: 7,
+            arabic: "غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",
+            transliteration_bn: "গাইরিল মাগদূবি আলাইহিম ওয়ালাদ দোয়াল্লীন।",
+            translation_bn: "তাদের (পথ) নয়, যাদের ওপর অভিশাপ দেয়া হয়েছে এবং (তাদের পথও নয়) যারা পথভ্রষ্ট হয়ে গেছে।",
+            significance_bn: "সত্য জেনে অমান্য করার কারণে অভিশপ্ত এবং অজ্ঞতা বা বিভ্রান্তির কারণে পথভ্রষ্ট—উভয় শ্রেণির ভ্রান্ত পথ থেকে আশ্রয় প্রার্থনা।"
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT & SAFE STORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'quran_custom_surahs_v2';
+    let quranData = [];
+    let currentSurahIndex = 0;
+    let arabicFontSize = 32;
+    let banglaFontSize = 18;
+    let bookmarks = [];
+
+    try {
+      bookmarks = JSON.parse(localStorage.getItem('quran_bookmarks') || '[]');
+    } catch (e) {
+      bookmarks = [];
+    }
+
+    const toBanglaDigits = (num) => {
+      if (num === undefined || num === null) return '';
+      const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      return num.toString().replace(/\d/g, d => bnDigits[d]);
+    };
+
+    function loadStoredData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            quranData = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('Storage read fallback:', e);
+      }
+      quranData = JSON.parse(JSON.stringify(DEFAULT_QURAN_DATA));
+      saveDataToStorage();
+    }
+
+    function saveDataToStorage() {
+      quranData.sort((a, b) => (a.surah_number || 999) - (b.surah_number || 999));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(quranData));
+      } catch (e) {
+        console.warn('Storage save skipped (restricted preview mode):', e);
+      }
+    }
+
+    function normalizeSurahObject(raw) {
+      const obj = raw.surah_item ? raw.surah_item : raw;
+      const rawAyahs = obj.ayahs || obj.verses || [];
+      if (!Array.isArray(rawAyahs) || rawAyahs.length === 0) {
+        throw new Error('JSON ফাইলে "ayahs" বা "verses" তালিকা পাওয়া যায়নি।');
+      }
+
+      const surahNum = parseInt(obj.surah_number || (quranData.length + 1), 10);
+      return {
+        surah_number: surahNum,
+        surah_name_ar: obj.surah_name_ar || obj.name_arabic || "",
+        surah_name_bn: obj.surah_name_bn || obj.name_bengali || `সূরা ${toBanglaDigits(surahNum)}`,
+        surah_meaning_bn: obj.surah_meaning_bn || "",
+        revelation_type: obj.revelation_type || "মক্কায় অবতীর্ণ",
+        juz: obj.juz || 1,
+        total_ayahs: obj.total_ayahs || obj.total_verses || rawAyahs.length,
+        total_ruku: obj.total_ruku || 1,
+        bismillah: obj.bismillah || "রহমান রহীম আল্লাহ তায়ালার নামে-",
+        ayahs: rawAyahs.map((v, idx) => ({
+          ayah_number: v.ayah_number || v.verse_number || (idx + 1),
+          arabic: v.arabic || v.arabic_text || "",
+          transliteration_bn: v.transliteration_bn || v.pronunciation_bn || "",
+          translation_bn: v.translation_bn || v.translation_bengali || "",
+          significance_bn: v.significance_bn || v.significance_bengali || ""
+        }))
+      };
+    }
+
+    function ingestJsonPayload(jsonText) {
+      // Clean BOM or invisible characters if present
+      const cleanText = jsonText.replace(/^\uFEFF/, '').trim();
+      const parsed = JSON.parse(cleanText);
+      const items = Array.isArray(parsed) ? parsed : [parsed];
+      let addedCount = 0;
+      let updatedCount = 0;
+      let lastLoadedSurahNum = null;
+
+      items.forEach(item => {
+        const normalized = normalizeSurahObject(item);
+        lastLoadedSurahNum = normalized.surah_number;
+        const existingIdx = quranData.findIndex(s => s.surah_number === normalized.surah_number);
+        if (existingIdx !== -1) {
+          quranData[existingIdx] = normalized;
+          updatedCount++;
+        } else {
+          quranData.push(normalized);
+          addedCount++;
+        }
+      });
+
+      saveDataToStorage();
+      if (lastLoadedSurahNum !== null) {
+        const newIdx = quranData.findIndex(s => s.surah_number === lastLoadedSurahNum);
+        if (newIdx !== -1) currentSurahIndex = newIdx;
+      }
+
+      populateSurahDropdown();
+      renderView();
+      showToast(`সফলভাবে লোড হয়েছে! (নতুন: ${toBanglaDigits(addedCount)}টি, হালনাগাদ: ${toBanglaDigits(updatedCount)}টি)`);
+    }
+
+    // =========================================================================
+    // UI ELEMENTS & RENDERING
+    // =========================================================================
+    const surahSelect = document.getElementById('surah-select');
+    const searchInput = document.getElementById('search-input');
+    const toggleArabic = document.getElementById('toggle-arabic');
+    const toggleTranslit = document.getElementById('toggle-translit');
+    const toggleTrans = document.getElementById('toggle-trans');
+    const toggleSig = document.getElementById('toggle-sig');
+    const toggleBookmarks = document.getElementById('toggle-bookmarks');
+
+    function populateSurahDropdown() {
+      document.getElementById('surah-count-badge').innerText = toBanglaDigits(quranData.length);
+      surahSelect.innerHTML = quranData.map((surah, index) => {
+        const meaning = surah.surah_meaning_bn ? ` (${surah.surah_meaning_bn})` : '';
+        return `
+          <option value="${index}" ${index === currentSurahIndex ? 'selected' : ''}>
+            ${toBanglaDigits(surah.surah_number)}. সূরা ${surah.surah_name_bn}${meaning}
+          </option>
+        `;
+      }).join('');
+    }
+
+    function initApp() {
+      loadStoredData();
+      populateSurahDropdown();
+
+      try {
+        if (localStorage.getItem('quran_theme') === 'dark') {
+          document.body.classList.add('dark-mode');
+          updateThemeButton(true);
+        }
+      } catch (e) {}
+
+      renderView();
+    }
+
+    function renderView() {
+      if (quranData.length === 0) return;
+      if (currentSurahIndex >= quranData.length) currentSurahIndex = 0;
+
+      const surah = quranData[currentSurahIndex];
+      const query = searchInput.value.trim().toLowerCase();
+      const showArabic = toggleArabic.checked;
+      const showTranslit = toggleTranslit.checked;
+      const showTrans = toggleTrans.checked;
+      const showSig = toggleSig.checked;
+      const onlyBookmarks = toggleBookmarks.checked;
+
+      const meaningText = surah.surah_meaning_bn ? ` (${surah.surah_meaning_bn})` : '';
+      document.getElementById('surah-banner').innerHTML = `
+        ${surah.surah_name_ar ? `<div class="arabic-name">${surah.surah_name_ar}</div>` : ''}
+        <h1>সূরা ${surah.surah_name_bn}${meaningText}</h1>
+        <div class="surah-meta">
+          <span>সূরা নং: ${toBanglaDigits(surah.surah_number)}</span>
+          <span>•</span>
+          <span>${surah.revelation_type}</span>
+          <span>•</span>
+          <span>আয়াত: ${toBanglaDigits(surah.total_ayahs || surah.ayahs.length)}</span>
+          <span>•</span>
+          <span>রুকু: ${toBanglaDigits(surah.total_ruku || 1)}</span>
+        </div>
+      `;
+
+      const bismillahBox = document.getElementById('bismillah-box');
+      if (surah.surah_number === 9) {
+        bismillahBox.style.display = 'none';
+      } else {
+        bismillahBox.style.display = 'block';
+        document.getElementById('bismillah-bn-text').innerText = surah.bismillah || 'রহমান রহীম আল্লাহ তায়ালার নামে-';
+      }
+
+      const filteredAyahs = surah.ayahs.filter(ayah => {
+        const bookmarkId = `${surah.surah_number}:${ayah.ayah_number}`;
+        if (onlyBookmarks && !bookmarks.includes(bookmarkId)) return false;
+
+        if (!query) return true;
+        const bnNum = toBanglaDigits(ayah.ayah_number);
+        return (
+          ayah.ayah_number.toString() === query ||
+          bnNum === query ||
+          (ayah.transliteration_bn && ayah.transliteration_bn.toLowerCase().includes(query)) ||
+          (ayah.translation_bn && ayah.translation_bn.toLowerCase().includes(query)) ||
+          (ayah.significance_bn && ayah.significance_bn.toLowerCase().includes(query))
+        );
+      });
+
+      const container = document.getElementById('ayah-container');
+
+      if (filteredAyahs.length === 0) {
+        container.innerHTML = `<div class="empty-state">কোনো আয়াত খুঁজে পাওয়া যায়নি। অনুসন্ধান বা ফিল্টার পরিবর্তন করে দেখুন।</div>`;
+        return;
+      }
+
+      container.innerHTML = filteredAyahs.map(ayah => {
+        const bookmarkId = `${surah.surah_number}:${ayah.ayah_number}`;
+        const isBookmarked = bookmarks.includes(bookmarkId);
+
+        return `
+          <article class="ayah-card">
+            <div class="ayah-header">
+              <span class="ayah-badge">আয়াত ${toBanglaDigits(ayah.ayah_number)}</span>
+              <div class="ayah-actions">
+                <button type="button" class="icon-btn ${isBookmarked ? 'bookmarked' : ''}" onclick="toggleBookmark('${bookmarkId}')">
+                  ${isBookmarked ? '🔖 সংরক্ষিত' : '🔖 বুকমার্ক'}
+                </button>
+                <button type="button" class="icon-btn" onclick="copyAyah(${surah.surah_number}, ${ayah.ayah_number})">
+                  📋 কপি
+                </button>
+              </div>
+            </div>
+
+            ${(showArabic && ayah.arabic) ? `<div class="arabic-text">${ayah.arabic}</div>` : ''}
+
+            ${(showTranslit && ayah.transliteration_bn) ? `
+              <div class="section-block transliteration-text">
+                <span class="tag-label">উচ্চারণ:</span> ${ayah.transliteration_bn}
+              </div>
+            ` : ''}
+
+            ${(showTrans && ayah.translation_bn) ? `
+              <div class="section-block translation-text">
+                <span class="tag-label">অনুবাদ:</span> ${ayah.translation_bn}
+              </div>
+            ` : ''}
+
+            ${(showSig && ayah.significance_bn) ? `
+              <div class="section-block significance-box">
+                <span class="tag-label">তাৎপর্য:</span> ${ayah.significance_bn}
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // FILE UPLOAD & DRAG-AND-DROP HANDLERS
+    // =========================================================================
+    function handleFilesUpload(fileList) {
+      if (!fileList || fileList.length === 0) return;
+      Array.from(fileList).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            ingestJsonPayload(e.target.result);
+            document.getElementById('import-modal').classList.remove('active');
+          } catch (err) {
+            alert(`ফাইল "${file.name}" লোড করতে সমস্যা হয়েছে:\n${err.message}`);
+          }
+        };
+        reader.readAsText(file, 'UTF-8');
+      });
+    }
+
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('json-file-input');
+    const modalFileInput = document.getElementById('modal-file-input');
+
+    fileInput.addEventListener('change', (e) => {
+      handleFilesUpload(e.target.files);
+      e.target.value = '';
+    });
+
+    modalFileInput.addEventListener('change', (e) => {
+      handleFilesUpload(e.target.files);
+      e.target.value = '';
+    });
+
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('dragover');
+    });
+
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+      handleFilesUpload(e.dataTransfer.files);
+    });
+
+    // =========================================================================
+    // INTERACTIVE CONTROLS
+    // =========================================================================
+    surahSelect.addEventListener('change', (e) => {
+      currentSurahIndex = parseInt(e.target.value, 10);
+      renderView();
+    });
+
+    searchInput.addEventListener('input', renderView);
+    toggleArabic.addEventListener('change', renderView);
+    toggleTranslit.addEventListener('change', renderView);
+    toggleTrans.addEventListener('change', renderView);
+    toggleSig.addEventListener('change', renderView);
+    toggleBookmarks.addEventListener('change', renderView);
+
+    document.getElementById('delete-surah-btn').addEventListener('click', () => {
+      if (quranData.length <= 1) {
+        showToast('অন্তত একটি সূরা তালিকায় থাকতে হবে!');
+        return;
+      }
+      const target = quranData[currentSurahIndex];
+      if (confirm(`আপনি কি নিশ্চিতভাবে "সূরা ${target.surah_name_bn}" তালিকা থেকে মুছে ফেলতে চান?`)) {
+        quranData.splice(currentSurahIndex, 1);
+        currentSurahIndex = 0;
+        saveDataToStorage();
+        populateSurahDropdown();
+        renderView();
+        showToast('সূরাটি মুছে ফেলা হয়েছে');
+      }
+    });
+
+    function changeFontSize(type, delta) {
+      if (type === 'arabic') {
+        arabicFontSize = Math.min(52, Math.max(22, arabicFontSize + delta));
+        document.documentElement.style.setProperty('--arabic-size', `${arabicFontSize}px`);
+      } else {
+        banglaFontSize = Math.min(26, Math.max(14, banglaFontSize + delta));
+        document.documentElement.style.setProperty('--bangla-size', `${banglaFontSize}px`);
+      }
+    }
+
+    function toggleBookmark(id) {
+      if (bookmarks.includes(id)) {
+        bookmarks = bookmarks.filter(item => item !== id);
+        showToast('বুকমার্ক সরানো হয়েছে');
+      } else {
+        bookmarks.push(id);
+        showToast('আয়াতটি বুকমার্ক করা হয়েছে');
+      }
+      try {
+        localStorage.setItem('quran_bookmarks', JSON.stringify(bookmarks));
+      } catch (e) {}
+      renderView();
+    }
+
+    function copyAyah(surahNum, ayahNum) {
+      const surah = quranData.find(s => s.surah_number === surahNum);
+      const ayah = surah.ayahs.find(a => a.ayah_number === ayahNum);
+      let parts = [`সূরা ${surah.surah_name_bn} — আয়াত ${toBanglaDigits(ayah.ayah_number)}`];
+      if (ayah.arabic) parts.push(ayah.arabic);
+      if (ayah.transliteration_bn) parts.push(`উচ্চারণ: ${ayah.transliteration_bn}`);
+      if (ayah.translation_bn) parts.push(`অনুবাদ: ${ayah.translation_bn}`);
+      if (ayah.significance_bn) parts.push(`তাৎপর্য: ${ayah.significance_bn}`);
+
+      navigator.clipboard.writeText(parts.join('\n')).then(() => {
+        showToast('আয়াত, অর্থ ও তাৎপর্য কপি হয়েছে!');
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    // Theme Toggle
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const isDark = document.body.classList.toggle('dark-mode');
+      try {
+        localStorage.setItem('quran_theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+      updateThemeButton(isDark);
+    });
+
+    function updateThemeButton(isDark) {
+      document.getElementById('theme-icon').innerText = isDark ? '☀️' : '🌙';
+      document.getElementById('theme-text').innerText = isDark ? 'পেপার মোড' : 'ডার্ক মোড';
+    }
+
+    // Import Modal Controls
+    const importModal = document.getElementById('import-modal');
+    document.getElementById('open-import-btn').addEventListener('click', () => {
+      document.getElementById('json-paste-area').value = '';
+      importModal.classList.add('active');
+    });
+    document.getElementById('close-import-btn').addEventListener('click', () => importModal.classList.remove('active'));
+    document.getElementById('cancel-import-btn').addEventListener('click', () => importModal.classList.remove('active'));
+
+    document.getElementById('save-pasted-json-btn').addEventListener('click', () => {
+      const rawText = document.getElementById('json-paste-area').value.trim();
+      if (!rawText) {
+        showToast('অনুগ্রহ করে JSON কোড পেস্ট করুন');
+        return;
+      }
+      try {
+        ingestJsonPayload(rawText);
+        importModal.classList.remove('active');
+      } catch (err) {
+        alert('JSON ফরম্যাটে ত্রুটি রয়েছে:\n' + err.message);
+      }
+    });
+
+    document.getElementById('reset-default-btn').addEventListener('click', () => {
+      if (confirm('আপনি কি সংরক্ষিত সব সূরা মুছে কেবল ডিফল্ট সূরা আল-ফাতেহায় ফিরে যেতে চান?')) {
+        quranData = JSON.parse(JSON.stringify(DEFAULT_QURAN_DATA));
+        currentSurahIndex = 0;
+        saveDataToStorage();
+        populateSurahDropdown();
+        renderView();
+        importModal.classList.remove('active');
+        showToast('ডিফল্ট অবস্থায় রিসেট করা হয়েছে');
+      }
+    });
+
+    // Export All Backup
+    document.getElementById('export-all-btn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(quranData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `al_quran_backup_${quranData.length}_surahs.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('সব সূরার ব্যাকআপ ডাউনলোড হচ্ছে!');
+    });
+
+    // JSON View Modal Controls
+    const jsonModal = document.getElementById('json-modal');
+    const jsonCodeDisplay = document.getElementById('json-code-display');
+
+    document.getElementById('view-json-btn').addEventListener('click', () => {
+      const currentSurahObj = quranData[currentSurahIndex];
+      jsonCodeDisplay.textContent = JSON.stringify(currentSurahObj, null, 2);
+      jsonModal.classList.add('active');
+    });
+
+    document.getElementById('close-json-btn').addEventListener('click', () => jsonModal.classList.remove('active'));
+
+    document.getElementById('copy-json-btn').addEventListener('click', () => {
+      navigator.clipboard.writeText(jsonCodeDisplay.textContent).then(() => {
+        showToast('JSON কোড কপি করা হয়েছে!');
+      });
+    });
+
+    document.getElementById('download-json-btn').addEventListener('click', () => {
+      const currentSurahObj = quranData[currentSurahIndex];
+      const blob = new Blob([JSON.stringify(currentSurahObj, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `surah_${currentSurahObj.surah_number}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    window.addEventListener('click', (e) => {
+      if (e.target === jsonModal) jsonModal.classList.remove('active');
+      if (e.target === importModal) importModal.classList.remove('active');
+    });
+
+    // Boot App
+    initApp();
+  </script>
+</body>
+</html>
